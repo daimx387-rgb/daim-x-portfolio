@@ -93,8 +93,18 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const body = await request.json();
-    const validatedData = chatSchema.parse(body);
+    // Malformed JSON becomes null, which fails validation below
+    const body: unknown = await request.json().catch(() => null);
+    const parsed = chatSchema.safeParse(body);
+
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: "invalid_request", message: "Invalid chat request." },
+        { status: 400 }
+      );
+    }
+
+    const validatedData = parsed.data;
 
     // Prepare the request body for Gemini REST API
 
