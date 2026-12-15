@@ -19,7 +19,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="font-hanken-grotesk antialiased">
-        <div className="mx-auto max-w-200">
+        <div className="mx-auto flex min-h-dvh max-w-200 flex-col">
           <ThemeProvider
             attribute="class"
             defaultTheme="system"
@@ -29,7 +29,8 @@ export default function RootLayout({
             <Toaster />
 
             <Navbar />
-            {children}
+            {/* Grows to fill short pages so the footer stays at the bottom */}
+            <div className="flex-1">{children}</div>
             <OnekoCat />
             <Footer />
             <ChatBubble />
