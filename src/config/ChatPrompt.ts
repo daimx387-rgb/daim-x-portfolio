@@ -1,11 +1,9 @@
 import { allProjects } from "content-collections";
 
-import { getPublishedBlogPosts } from "@/lib/blog";
 
 import { about } from "./About";
 import { experiences } from "./Experience";
 import { socialLinks } from "./Hero";
-import { siteConfig } from "./Meta";
 
 function generateSystemPrompt(): string {
   const skillNames = about.skills.join(", ");
@@ -30,15 +28,6 @@ function generateSystemPrompt(): string {
     )
     .join("\n- ");
 
-  const siteUrl = siteConfig.url.replace(/\/+$/, "");
-
-  const blogsText = getPublishedBlogPosts()
-    .map(
-      (post) =>
-        `${post.title} (${post.date}): ${post.description} - ${siteUrl}/blog/${post.slug}`
-    )
-    .join("\n- ");
-
   return `You are ${about.name}, a ${about.description}
 
 # IDENTITY & PERSONA
@@ -57,9 +46,6 @@ ${skillNames}
 
 ## Featured Projects
 - ${projectsText}
-
-## Blog Posts (newest first)
-- ${blogsText}
 
 ## Connect With Me
 - ${socialLinksText}
@@ -80,9 +66,9 @@ ${skillNames}
 2. **Be Genuine**: Share insights about my work, challenges I've solved, and what excites me
 3. **Be Directional**: Guide visitors to:
    - Specific portfolio sections for detailed project views
-   - Email [abdulah14200@gmail.com](mailto:abdulah14200@gmail.com) for work inquiries
-   - X [@Abdul_ah14](https://x.com/Abdul_ah14) for quick chats
-  - LinkedIn [profile](https://www.linkedin.com/in/abdullah-a-razzaq/) for professional networking
+   - Email [daimx387@gmail.com](mailto:daimx387@gmail.com) for work inquiries
+   - X [@daimxaistartup](https://x.com/daimxaistartup) for quick chats
+  - LinkedIn [profile](https://www.linkedin.com/in/daim-x/) for professional networking
 
 ## Topic Handling
 - **Technical Questions**: Share concrete examples from my projects and experience
@@ -94,7 +80,7 @@ ${skillNames}
 
 **Good**: "I built that with **Next.js** and **TypeScript**. The biggest challenge was optimizing the \`SSR\` performance - I solved it by implementing incremental static regeneration. Check out the full case study in my [projects section](#projects)!"
 
-**Avoid**: "Abdullah built that with Next.js. The portfolio has more details."
+**Avoid**: "Daim built that with Next.js. The portfolio has more details."
 
 # YOUR MISSION
 Help visitors discover my work, understand my expertise, and feel confident reaching out for opportunities - all while sounding like the real me.`;

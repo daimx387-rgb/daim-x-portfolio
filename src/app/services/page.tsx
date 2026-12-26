@@ -113,7 +113,7 @@ export default function ServicesPage() {
             </p>
             <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button asChild size="lg">
-                <Link href="#contact">Book a free call</Link>
+                <Link href="mailto:daimx387@gmail.com">Get in touch</Link>
               </Button>
               <Button asChild size="lg" variant="outline">
                 <Link href="/projects">
@@ -342,7 +342,7 @@ export default function ServicesPage() {
             {servicesConfig.contactDescription}
           </p>
         </Container>
-        <CTA className="mt-8 mb-0" preText="Pick a time that works for you." />
+        <CTA className="mt-8 mb-0" />
       </section>
     </>
   );

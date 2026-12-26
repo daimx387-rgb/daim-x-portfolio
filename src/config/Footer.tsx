@@ -1,5 +1,5 @@
 export const footerConfig = {
-  developer: "Abdullah",
+  developer: "Daim X",
   copyright: "All rights reserved.",
 };
 
@@ -11,9 +11,7 @@ export interface FooterNavItem {
 export const footerNavLinks: FooterNavItem[] = [
   { label: "Home", href: "/" },
   { label: "Work", href: "/work-experience" },
-  { label: "Blog", href: "/blog" },
   { label: "Resume", href: "/resume" },
   { label: "Projects", href: "/projects" },
   { label: "Services", href: "/services" },
-  { label: "Gears", href: "/gears" },
 ];

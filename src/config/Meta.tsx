@@ -12,16 +12,16 @@ export interface PageMeta {
 // Base site configuration
 export const siteConfig = {
   name: heroConfig.name,
-  title: `${heroConfig.name} - Full Stack Engineer`,
+  title: `${heroConfig.brandName} | ${heroConfig.name} - Full Stack Engineer`,
   description: about.description,
   url: process.env.SITE_URL?.replace(/\/+$/, "") || "http://localhost:3000",
-  ogImage: "/meta/opengraph-image.png",
+  ogImage: "/assets/daim-x-avatar.png",
   author: {
     name: about.name,
-    twitter: "@Abdul_ah14",
-    github: "Abdullah-dev0",
-    linkedin: "abdullah-a-razzaq",
-    email: "abdulah14200@gmail.com",
+    twitter: "@daimxaistartup",
+    github: "daimx387-rgb",
+    linkedin: "daim-x",
+    email: "daimx387@gmail.com",
   },
   keywords: [
     "portfolio",
@@ -38,7 +38,7 @@ export const siteConfig = {
 export const pageMetadata: Record<string, PageMeta> = {
   // Home page
   "/": {
-    title: `${heroConfig.name} - ${heroConfig.title}`,
+    title: `${heroConfig.brandName} | ${heroConfig.name} - ${heroConfig.title}`,
     description: `${about.description} Explore my projects, experience, and technical expertise.`,
     keywords: [
       "portfolio",
@@ -47,7 +47,7 @@ export const pageMetadata: Record<string, PageMeta> = {
       "web development",
       "projects",
     ],
-    ogImage: "/meta/hero.png",
+    ogImage: "/assets/daim-x-avatar.png",
     twitterCard: "summary_large_image",
   },
 
@@ -80,22 +80,6 @@ export const pageMetadata: Record<string, PageMeta> = {
       "software",
     ],
     ogImage: "/meta/projects.png",
-    twitterCard: "summary_large_image",
-  },
-
-  // Blog page
-  "/blog": {
-    title: "Blog - Thoughts & Tutorials",
-    description:
-      "Read my thoughts, tutorials, and insights on engineering, programming, and web development.",
-    keywords: [
-      "blog",
-      "tutorials",
-      "programming",
-      "web development",
-      "technical writing",
-    ],
-    ogImage: "/meta/blogs.png",
     twitterCard: "summary_large_image",
   },
 
@@ -133,22 +117,6 @@ export const pageMetadata: Record<string, PageMeta> = {
     twitterCard: "summary_large_image",
   },
 
-  // Gears page
-  "/gears": {
-    title: "Gears - My Setup & Tools",
-    description:
-      "Discover the tools, devices, and software I use to get my work done efficiently.",
-    keywords: [
-      "setup",
-      "tools",
-      "devices",
-      "software",
-      "productivity",
-      "development environment",
-    ],
-    ogImage: "/meta/gears.png",
-    twitterCard: "summary_large_image",
-  },
 };
 
 // Helper function to get metadata for a specific page
@@ -176,8 +144,8 @@ export function generateMetadata(pathname: string) {
       images: [
         {
           url: pageMeta.ogImage || siteConfig.ogImage,
-          width: 1200,
-          height: 630,
+          width: 1254,
+          height: 1254,
           alt: pageMeta.title,
         },
       ],

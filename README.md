@@ -1,8 +1,8 @@
-# 🚀 Portfolio
+# 🚀 DAIM X Portfolio
 
-A modern, customizable portfolio template built with **Next.js 15**, **React 19**, and **TypeScript**. Features a sleek design with smooth animations, dark mode support, and easy customization through configuration files.
+The personal portfolio for **Daim (DAIM X)**, built with **Next.js 16**, **React 19**, and **TypeScript**. It showcases Daim's work experience, projects, technical skills, resume, GitHub activity, and contact options.
 
-[![Next.js](https://img.shields.io/badge/Next.js-15-black)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-blue)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.1-38bdf8)](https://tailwindcss.com/)
@@ -14,12 +14,10 @@ A modern, customizable portfolio template built with **Next.js 15**, **React 19*
 - **Smooth Animations**: Powered by Lenis for buttery smooth scrolling
 - **Dark Mode**: Built-in theme switching with `next-themes`
 - **Responsive Design**: Fully responsive across all devices
-- **Font Size Controls**: Accessibility-first with adjustable font sizes
 - **Modern UI**: Using shadcn/ui components and Radix UI primitives
 
 ### 📝 Content Management
 
-- **MDX-Powered Blog**: Write blog posts in MDX with full React component support
 - **Project Showcase**: Dedicated project pages with detailed case studies
 - **Work Experience**: Display your professional journey
 - **Dynamic Content**: Powered by `@content-collections` for type-safe content
@@ -42,11 +40,10 @@ A modern, customizable portfolio template built with **Next.js 15**, **React 19*
 
 - **AI Chat**: Gemini AI-powered chat assistant
 - **GitHub Activity**: Display your GitHub contribution calendar
-- **Cal.com Integration**: Embedded booking calendar
 
 ## 📦 Tech Stack
 
-- **Framework**: [Next.js 15](https://nextjs.org/) with App Router
+- **Framework**: [Next.js 16](https://nextjs.org/) with App Router
 - **UI Library**: [React 19](https://react.dev/)
 - **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
 - **TypeScript**: Type-safe development
@@ -69,7 +66,7 @@ A modern, customizable portfolio template built with **Next.js 15**, **React 19*
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/Abdullah-dev0/portfolio.git
+   git clone <YOUR_NEW_REPOSITORY_URL>
    cd portfolio
    ```
 
@@ -85,10 +82,10 @@ A modern, customizable portfolio template built with **Next.js 15**, **React 19*
 
    ```env
    # Required
-   NEXT_PUBLIC_URL=http://localhost:3000
+   SITE_URL=http://localhost:3000
    GEMINI_API_KEY=your_gemini_api_key
-   KV_REST_API_URL=your_upstash_redis_url
-   KV_REST_API_TOKEN=your_upstash_token
+   UPSTASH_REDIS_REST_URL=your_upstash_redis_url
+   UPSTASH_REDIS_REST_TOKEN=your_upstash_token
 
    # Optional
    NEXT_PUBLIC_POSTHOG_KEY=your_posthog_key
@@ -116,24 +113,25 @@ Edit `src/config/Hero.tsx`:
 
 ```typescript
 export const heroConfig = {
-  name: "Your Name",
-  title: "Your Title",
-  avatar: "/assets/your-avatar.png",
-  location: "City, Country",
-  bio: "Your short bio or tagline.",
+  brandName: "DAIM X",
+  name: "Daim",
+  title: "A Full Stack Engineer",
+  avatar: "/assets/daim-x-avatar.png",
+  location: "24, Pakistan",
+  bio: "Building scalable web products today, exploring the AI-driven internet of tomorrow.",
   rotatingTitles: ["Engineer", "Developer", "Builder"], // Animated title variants
 };
 
 export const socialLinks = [
   {
     name: "X",
-    href: "https://x.com/your-handle",
+    href: "https://x.com/daimxaistartup",
     icon: X, // Component reference (e.g., from lucide-react or svgs)
   },
   {
     name: "Email",
-    label: "Your Name",
-    href: "mailto:you@example.com",
+    label: "Daim",
+    href: "mailto:daimx387@gmail.com",
     icon: Mail,
   },
   // Add more: LinkedIn, Github, etc.
@@ -148,8 +146,8 @@ Edit `src/config/About.tsx`:
 import { SKILLS } from "./technologies";
 
 export const about = {
-  name: "Your Name",
-  description: `Your bio and introduction...`,
+  name: "Daim",
+  description: `I'm a Full Stack web Developer, I love building products to solve real-world problems. Passionate about building scalable applications that make a difference.`,
   skills: [...SKILLS], // Or define your own skill icons
 };
 ```
@@ -203,52 +201,12 @@ isWorking: true
 Your project content in MDX...
 ```
 
-### 5. Blog Posts
-
-Add blog posts as MDX files in `content/blogs/`. `image` is **required** for blogs.
-
-```mdx
----
-title: "Blog Post Title"
-description: "Post description"
-image: "/blog/cover.png"
-tags: ["React", "TypeScript", "Tutorial"]
-date: "2024-01-01"
-isPublished: true
----
-
-# Your Blog Content
-
-Write your blog post content here...
-```
-
-### 6. Gears (Setup)
-
-The Setup section on the landing page links to `/gears`. Edit `src/config/Gears.tsx`:
-
-```typescript
-export const devices = [
-  {
-    name: 'Device Name',
-    icon: <Icon className="size-4" />,
-  },
-];
-
-export const webExtensions = [
-  { name: 'Extension Name', href: 'url' },
-];
-
-export const software = [
-  { name: 'Software Name', href: 'url' },
-];
-```
-
-### 6a. Additional Config Files
+### 5a. Additional Config Files
 
 - **`src/config/Navbar.tsx`** – Nav links: `{ label, href }[]`
-- **`src/config/CTA.tsx`** – Call-to-action: `profileImage`, `calLink`, `linkText`, `preText`
+- **`src/config/CTA.tsx`** – Call-to-action heading, description, and contact link
 - **`src/config/Footer.tsx`** – Footer: `developer`, `copyright`, `location`
-- **`src/config/Github.tsx`** – GitHub activity: `username`, theme, labels
+- **`src/components/landing/Github.tsx`** – GitHub activity calendar and profile link
 - **`src/config/ChatPrompt.ts`** – AI chat system prompt
 - **`src/config/technologies.tsx`** – Technology icons used in About and Experience
 
@@ -258,17 +216,17 @@ Edit `src/config/Meta.tsx`:
 
 ```typescript
 export const siteConfig = {
-  name: "Your Name",
-  title: "Your Portfolio",
-  description: "Your description",
-  url: process.env.NEXT_PUBLIC_URL || "http://localhost:3000",
+  name: "Daim",
+  title: "DAIM X | Daim - Full Stack Engineer",
+  description: "Building scalable web products today, exploring the AI-driven internet of tomorrow.",
+  url: process.env.SITE_URL || "http://localhost:3000",
   ogImage: "/meta/opengraph-image.png",
   author: {
-    name: "Your Name",
-    twitter: "@yourusername",
-    github: "yourusername",
-    linkedin: "yourusername",
-    email: "your.email@example.com",
+    name: "Daim",
+    twitter: "@daimxaistartup",
+    github: "daimx387-rgb",
+    linkedin: "daim-x",
+    email: "daimx387@gmail.com",
   },
   keywords: ["portfolio", "developer", "your keywords"],
 };
@@ -293,7 +251,6 @@ Place your images in the `public` directory:
 - `/public/assets/` - Personal assets (avatar, logos)
 - `/public/company/` - Company logos
 - `/public/project/` - Project images
-- `/public/blog/` - Blog cover images
 - `/public/meta/` - OG images for SEO
 
 ### Technology Icons
@@ -354,18 +311,14 @@ bun run type:check   # Run TypeScript check
 
 | Variable                         | Required | Description                               |
 | -------------------------------- | -------- | ----------------------------------------- |
-| `NEXT_PUBLIC_URL`                | ✅       | Your site URL                             |
+| `SITE_URL`                       | ✅       | Your site URL                             |
 | `GEMINI_API_KEY`                 | ✅       | Google Gemini API key for AI chat         |
-| `KV_REST_API_URL`                | ✅       | Upstash Redis URL for rate limiting       |
-| `KV_REST_API_TOKEN`              | ✅       | Upstash Redis token                       |
+| `UPSTASH_REDIS_REST_URL`         | ✅       | Upstash Redis URL for rate limiting       |
+| `UPSTASH_REDIS_REST_TOKEN`       | ✅       | Upstash Redis token                       |
 | `NEXT_PUBLIC_POSTHOG_KEY`        | ❌       | PostHog analytics key (optional)          |
 | `NEXT_PUBLIC_POSTHOG_HOST`       | ❌       | PostHog host URL (optional)               |
 | `NEXT_PUBLIC_LANYARD_USER_ID`    | ❌       | Discord user ID for presence (optional)   |
 | `KV_REST_API_READ_ONLY_TOKEN`    | ❌       | Upstash read-only token (optional)        |
-| `NEXT_PUBLIC_GISCUS_REPO`        | ❌       | giscus repo for blog comments (optional)  |
-| `NEXT_PUBLIC_GISCUS_REPO_ID`     | ❌       | giscus repository ID (optional)           |
-| `NEXT_PUBLIC_GISCUS_CATEGORY`    | ❌       | giscus Discussions category (optional)    |
-| `NEXT_PUBLIC_GISCUS_CATEGORY_ID` | ❌       | giscus Discussions category ID (optional) |
 
 ### Getting API Keys
 
@@ -378,7 +331,6 @@ bun run type:check   # Run TypeScript check
 ```
 portfolio/
 ├── content/                 # Content files
-│   ├── blogs/              # Blog posts (MDX)
 │   └── projects/           # Project case studies (MDX)
 ├── public/                 # Static assets
 │   ├── assets/             # General assets
@@ -388,13 +340,10 @@ portfolio/
 ├── src/
 │   ├── app/                # Next.js app directory
 │   │   ├── api/            # API routes (chat, visitors)
-│   │   ├── blog/           # Blog pages
-│   │   ├── gears/          # Gears/setup page
 │   │   ├── projects/       # Project pages
 │   │   ├── work-experience/# Work experience page
 │   │   └── resume/         # Resume page
 │   ├── components/         # React components
-│   │   ├── blog/           # Blog components
 │   │   ├── common/         # Shared components
 │   │   ├── landing/        # Landing page sections
 │   │   ├── projects/       # Project components
@@ -403,7 +352,6 @@ portfolio/
 │   │   ├── Hero.tsx        # Hero section
 │   │   ├── About.tsx       # About section
 │   │   ├── Experience.tsx  # Work experience
-│   │   ├── Gears.tsx       # Gears/setup
 │   │   ├── Meta.tsx        # SEO metadata
 │   │   ├── Navbar.tsx      # Nav links
 │   │   ├── CTA.tsx         # Call-to-action
@@ -428,9 +376,9 @@ This project is open source and available under the [MIT License](LICENSE).
 
 If you have any questions or need help, feel free to:
 
-- Open an [issue on GitHub](https://github.com/Abdullah-dev0/portfolio/issues)
-- Reach out on [Twitter/X](https://x.com/Abdul_ah14)
-- Contact via email: abdulah14200@gmail.com
+- Open an issue in your repository's GitHub issue tracker
+- Reach out on [Twitter/X](https://x.com/daimxaistartup)
+- Contact via email: [daimx387@gmail.com](mailto:daimx387@gmail.com)
 
 ## 🙏 Acknowledgments
 
@@ -441,6 +389,6 @@ If you have any questions or need help, feel free to:
 
 ---
 
-**Made with ❤️ by [Abdullah](https://github.com/Abdullah-dev0)**
+**Made with ❤️ by Daim X**
 
 ⭐ Star this repo if you find it helpful!

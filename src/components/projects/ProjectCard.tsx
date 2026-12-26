@@ -25,6 +25,15 @@ import { type Project } from "@/types/project";
 import Github from "../svgs/Github";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 
+const projectStatusLabels: Record<string, string> = {
+  completed: "Completed",
+  "in-progress": "In Progress",
+  archived: "Archived",
+  "working-prototype": "Working Prototype",
+  "in-development": "In Development",
+  "concept-prd": "Concept / PRD",
+};
+
 interface ProjectCardProps {
   project: Project;
 }
@@ -168,12 +177,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
           >
             <div
               className={`size-1.5 rounded-full ${
-                project.isWorking
+                project.status === "working-prototype" || project.isWorking
                   ? "bg-emerald-500 dark:bg-emerald-400"
                   : "bg-amber-500 dark:bg-amber-400"
               } animate-pulse`}
             />
-            {project.isWorking ? "All Systems Operational" : "Building"}
+            {projectStatusLabels[project.status] ?? project.status}
           </div>
           <Link
             href={`/projects/${project.slug}`}

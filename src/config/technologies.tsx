@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Bot, BrainCircuit } from "lucide-react";
 
 import {
   siBetterauth,
@@ -9,6 +10,8 @@ import {
   siExpress,
   siFastapi,
   siFigma,
+  siGit,
+  siGithub,
   siGooglegemini,
   siGraphql,
   siJavascript,
@@ -22,6 +25,7 @@ import {
   siNextdotjs,
   siNodedotjs,
   siPostgresql,
+  siPython,
   siPrisma,
   siReact,
   siResend,
@@ -48,6 +52,18 @@ export interface TechnologyEntry {
 }
 
 export const technologies: TechnologyEntry[] = [
+  {
+    id: "Git",
+    name: "Git",
+    href: "https://git-scm.com/",
+    icon: <BrandIcon icon={siGit} />,
+  },
+  {
+    id: "GitHub",
+    name: "GitHub",
+    href: "https://github.com/daimx387-rgb",
+    icon: <BrandIcon icon={siGithub} />,
+  },
   {
     id: "TypeScript",
     name: "TypeScript",
@@ -96,6 +112,24 @@ export const technologies: TechnologyEntry[] = [
     name: "FastAPI",
     href: "https://fastapi.tiangolo.com/",
     icon: <BrandIcon icon={siFastapi} />,
+  },
+  {
+    id: "Python",
+    name: "Python",
+    href: "https://www.python.org/",
+    icon: <BrandIcon icon={siPython} />,
+  },
+  {
+    id: "AIAgents",
+    name: "AI Agents",
+    href: "https://www.langchain.com/agents",
+    icon: <Bot className="size-4" aria-hidden="true" />,
+  },
+  {
+    id: "LLMs",
+    name: "LLMs",
+    href: "https://en.wikipedia.org/wiki/Large_language_model",
+    icon: <BrainCircuit className="size-4" aria-hidden="true" />,
   },
   {
     id: "Bun",
@@ -273,20 +307,19 @@ export function getTechnologyIcon(name: string): ReactNode {
 }
 
 export const SKILLS = [
+  "JavaScript",
   "TypeScript",
   "React",
   "NextJs",
-  "PostgreSQL",
-  "MongoDB",
-  "NestJS",
-  "Express",
   "Tailwind CSS",
+  "Python",
+  "FastAPI",
   "Supabase",
-  "AWS",
-  "Figma",
-  "JavaScript",
-  "Prisma",
-  "Docker",
+  "Git",
+  "GitHub",
+  "Vercel",
+  "AI Agents",
+  "LLMs",
 ] as const;
 
 export function getTechnologiesByIds(ids: string[]): TechnologyEntry[] {

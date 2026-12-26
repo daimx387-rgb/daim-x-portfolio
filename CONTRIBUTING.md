@@ -34,7 +34,7 @@ We welcome feature suggestions! Please open an issue with:
 2. **Add upstream remote** (optional, for syncing):
 
    ```bash
-   git remote add upstream https://github.com/Abdullah-dev0/portfolio.git
+   git remote add upstream https://github.com/your-upstream/portfolio.git
    ```
 
 3. **Create a feature branch**
@@ -115,10 +115,6 @@ Before submitting:
 
 ## Questions?
 
-Feel free to:
-
-- Open a discussion on GitHub
-- Reach out on [Twitter/X](https://x.com/Abdul_ah14)
-- Email: abdulah14200@gmail.com
+Feel free to open a discussion or issue in your repository's GitHub tracker.
 
 Thank you for contributing! 🚀

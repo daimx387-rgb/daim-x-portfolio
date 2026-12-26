@@ -19,7 +19,14 @@ const projects = defineCollection({
     role: z.string().optional(),
     team: z.string().optional(),
     status: z
-      .enum(["completed", "in-progress", "archived"])
+      .enum([
+        "completed",
+        "in-progress",
+        "archived",
+        "working-prototype",
+        "in-development",
+        "concept-prd",
+      ])
       .default("completed"),
     featured: z.boolean().default(false),
     challenges: z.array(z.string()).optional(),
@@ -38,29 +45,6 @@ const projects = defineCollection({
   },
 });
 
-const blogs = defineCollection({
-  name: "blogs",
-  directory: "content/blogs",
-  include: "*.mdx",
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    image: z.string(),
-    tags: z.array(z.string()),
-    date: z.string(),
-    isPublished: z.boolean().default(true),
-    content: z.string(),
-  }),
-  transform: async (document, context) => {
-    const mdx = await compileMDX(context, document);
-    return {
-      ...document,
-      mdx,
-      slug: document._meta.path,
-    };
-  },
-});
-
 export default defineConfig({
-  content: [projects, blogs],
+  content: [projects],
 });

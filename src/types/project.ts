@@ -9,7 +9,16 @@ export interface Project {
   live?: string;
   slug: string;
   isWorking: boolean;
+  status: ProjectStatus;
 }
+
+export type ProjectStatus =
+  | "completed"
+  | "in-progress"
+  | "archived"
+  | "working-prototype"
+  | "in-development"
+  | "concept-prd";
 
 export interface ProjectCaseStudyFrontmatter {
   title: string;
@@ -21,7 +30,7 @@ export interface ProjectCaseStudyFrontmatter {
   timeline: string;
   role: string;
   team?: string;
-  status: "completed" | "in-progress" | "archived";
+  status: ProjectStatus;
   featured: boolean;
   challenges?: string[];
   learnings?: string[];

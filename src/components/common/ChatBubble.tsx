@@ -36,7 +36,7 @@ const FALLBACK_ERROR_MESSAGE =
 const getInitialMessages = (): Message[] => [
   {
     id: 1,
-    text: "Hello! I'm Abdullah's Portfolio Assistant. How can I help you?",
+    text: `Hello! I'm ${heroConfig.name}'s Portfolio Assistant. How can I help you?`,
     sender: "bot",
     timestamp: new Date().toLocaleTimeString([], {
       hour: "2-digit",
@@ -303,7 +303,7 @@ const ChatBubble: React.FC = () => {
           <div className="flex items-center space-x-3">
             <Avatar className="h-8 w-8">
               <AvatarImage
-                src="/assets/logo.png"
+                src="/assets/daim-x-avatar.png"
                 alt="Assistant"
                 className="object-cover"
               />
@@ -346,7 +346,7 @@ const ChatBubble: React.FC = () => {
                   {message.sender === "bot" && (
                     <Avatar className="h-6 w-6">
                       <AvatarImage
-                        src="/assets/logo.png"
+                        src="/assets/daim-x-avatar.png"
                         alt="Assistant"
                         className="object-cover"
                       />

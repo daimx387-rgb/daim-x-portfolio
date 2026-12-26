@@ -14,6 +14,15 @@ import Github from "../svgs/Github";
 import Website from "../svgs/Website";
 import { ProjectComponents } from "./ProjectComponents";
 
+const projectStatusLabels: Record<string, string> = {
+  completed: "Completed",
+  "in-progress": "In Progress",
+  archived: "Archived",
+  "working-prototype": "Working Prototype",
+  "in-development": "In Development",
+  "concept-prd": "Concept / PRD",
+};
+
 type Project = (typeof allProjects)[number];
 
 interface ProjectContentProps {
@@ -81,11 +90,12 @@ export function ProjectContent({ project, mdxCode }: ProjectContentProps) {
   } = project;
 
   const statusVariant =
-    status === "completed"
+    status === "completed" || status === "working-prototype"
       ? "default"
-      : status === "in-progress"
+      : status === "in-progress" || status === "in-development"
         ? "secondary"
         : "outline";
+  const statusLabel = projectStatusLabels[status] ?? status;
 
   return (
     <article className="mx-auto max-w-4xl">
@@ -122,7 +132,7 @@ export function ProjectContent({ project, mdxCode }: ProjectContentProps) {
           {/* Project Status and Technologies */}
           <div className="flex flex-wrap items-center gap-3">
             <Badge variant={statusVariant} className="text-sm">
-              {status.charAt(0).toUpperCase() + status.slice(1)}
+              {statusLabel}
             </Badge>
             {technologies.slice(0, 3).map((tech) => (
               <Badge key={tech} variant="outline" className="text-xs">
@@ -169,7 +179,7 @@ export function ProjectContent({ project, mdxCode }: ProjectContentProps) {
                 Status
               </h5>
               <Badge variant={statusVariant} className="text-xs">
-                {status.charAt(0).toUpperCase() + status.slice(1)}
+                {statusLabel}
               </Badge>
             </div>
           </div>
